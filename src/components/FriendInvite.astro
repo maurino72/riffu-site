@@ -3,7 +3,8 @@
  * The page an invite link opens (`/f/<code>`, `/es/f/<code>`), for a phone without Riffu or a
  * browser that does not hand the link to the app. vercel.json rewrites every code to this one
  * static page; a small script reads the code from the address, shows it, and offers to open it in
- * the app (`riffu://friend/<code>`). Nothing is sent anywhere and nothing is stored.
+ * the app (`riffu://friend/<code>`). The code is never sent anywhere or stored: Base.astro strips it
+ * from the address before Vercel Web Analytics counts the page view.
  */
 import AppStoreDownload from './AppStoreDownload.astro';
 import type { Locale } from '../i18n/ui';

@@ -15,8 +15,10 @@ three legal pages the App Store needs at public URLs: **Terms of Use**, **Privac
 - **No web version of the app.** No sign-up, no log-in, no lessons in the browser. Every primary
   button goes to the App Store.
 - **No Google Play badge** until the Android app is live. A badge that leads nowhere costs trust.
-- **No blog, no CMS, no newsletter backend.** No analytics or tracking script: the privacy policy
-  says Riffu collects nothing on the web, and that must stay true.
+- **No blog, no CMS, no newsletter backend.** No tracking script. The one exception is Vercel Web
+  Analytics (added 2026-12-15 at Bruno's request): cookieless, same-origin, aggregate page views,
+  disclosed under "This website" in the Privacy Policy. Any other web analytics changes that
+  policy first.
 - **No invented social proof.** No testimonials, ratings, user counts or awards until they are
   real. Add them later.
 
@@ -224,7 +226,7 @@ question 1, 2026-11-21) still says a personal account; that line is stale.
 - **Microphone:** sound is analysed on the phone to detect pitch. It is never recorded to a file
   and never sent anywhere. No code in the app writes audio to a file or uploads it.
 - **No analytics, no advertising SDK, no tracking.** The app's dependencies include none. The
-  website has no cookies and no analytics. Free learners do see an ad *slot* after a lesson, but
+  website has no cookies; it counts visits with Vercel Web Analytics (cookieless, aggregate). Free learners do see an ad *slot* after a lesson, but
   it is a placeholder with no ad network behind it (`src/lessons/Ad.tsx`). The day an ad network
   is added, this policy must change before that app version ships.
 - **Without an account:** progress stays on the phone; only the anonymous RevenueCat check leaves it.
@@ -357,8 +359,8 @@ Every item is a check that passes or fails:
 - [ ] The page works with JavaScript disabled.
 - [ ] A search of the built output for third-party app or company names (Duolingo, Yousician,
       Simply, Flowkey, Headspace) finds nothing.
-- [ ] No request leaves the domain on page load, so no fonts, analytics or CDNs (checked in the
-      browser's network panel).
+- [ ] No request leaves the domain on page load, so no fonts, third-party analytics or CDNs
+      (checked in the browser's network panel). Vercel Web Analytics is served same-origin.
 - [ ] An independent review (a separate agent, not the builder) has read the diff of each phase
       and its findings are fixed or explicitly deferred with a reason.
 

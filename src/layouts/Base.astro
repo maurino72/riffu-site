@@ -3,6 +3,7 @@ import '@fontsource/nunito/latin-600.css';
 import '@fontsource/nunito/latin-800.css';
 import '@fontsource/nunito/latin-900.css';
 import '../styles/global.css';
+import Analytics from '@vercel/analytics/astro';
 import { getAbsoluteLocaleUrl } from 'astro:i18n';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
@@ -89,6 +90,15 @@ const schema = {
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={ogImage} />
     <meta name="twitter:image:alt" content={s.ogImageAlt} />
+    {/* Friend invite links carry the code in the path (/f/<code>); strip it so it never reaches analytics. */}
+    <script is:inline>
+      window.webAnalyticsBeforeSend = (event) => {
+        const url = new URL(event.url);
+        url.pathname = url.pathname.replace(/^(\/es)?\/f\/[^/]+\/?$/, '$1/f');
+        return { ...event, url: url.href };
+      };
+    </script>
+    <Analytics />
     {appSchema && <script type="application/ld+json" set:html={JSON.stringify(schema)} />}
   </head>
   <body>
