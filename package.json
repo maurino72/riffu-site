@@ -19,6 +19,7 @@
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",
     "@fontsource/nunito": "5.3.0",
+    "@vercel/analytics": "2.0.1",
     "astro": "7.4.13"
   },
   "devDependencies": {
