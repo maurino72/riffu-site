@@ -21,7 +21,8 @@ import Legal from '../../layouts/Legal.astro';
   <ul>
     <li>
       Puedes usar Riffu sin cuenta. Tu progreso queda entonces en tu teléfono; lo único que sale de
-      él es una consulta anónima sobre compras de Pro (mira Compras).
+      él es una consulta anónima sobre compras de Pro (mira Compras) y, en el plan gratis, lo que
+      Google necesita para mostrar anuncios (mira Anuncios).
     </li>
     <li>
       El micrófono se usa solo para encontrar la afinación de las notas que tocas, en tu teléfono o,
@@ -29,9 +30,10 @@ import Legal from '../../layouts/Legal.astro';
       ningún lado.
     </li>
     <li>
-      Riffu no tiene redes de anuncios ni rastreo. La app no tiene analítica; este sitio web cuenta
-      sus visitas con Vercel Web Analytics, que no usa cookies ni te identifica. El plan gratis
-      muestra una pausa corta después de las lecciones que ofrece Pro; no comparte nada con nadie.
+      El plan gratis muestra anuncios de Google AdMob después de algunas lecciones; Pro no tiene
+      ninguno. Los anuncios no son personalizados, y Riffu nunca pide rastrearte en apps de otras
+      empresas (mira Anuncios). La app no tiene analítica; este sitio web cuenta sus visitas con
+      Vercel Web Analytics, que no usa cookies ni te identifica.
     </li>
     <li>Si creas una cuenta, puedes borrarla con todos sus datos desde la app cuando quieras.</li>
     <li>
@@ -94,7 +96,9 @@ import Legal from '../../layouts/Legal.astro';
   <p>
     El sonido y las tomas que grabas y escuchas quedan en tu teléfono. Usamos los datos de arriba
     solo para que Riffu funcione para ti: iniciar tu sesión, conservar tu progreso y darte Pro. No
-    los vendemos, no los compartimos para publicidad y no los usamos para armar un perfil tuyo.
+    los vendemos, no los compartimos para publicidad y no los usamos para armar un perfil tuyo. El
+    software de anuncios de Google del plan gratis no recibe tu dirección de email, tu nombre ni tu
+    progreso (mira Anuncios).
   </p>
 
   <h2>El micrófono</h2>
@@ -174,6 +178,32 @@ import Legal from '../../layouts/Legal.astro';
     de la versión de la app, y tu dirección IP.
   </p>
 
+  <h2 id="ads">Anuncios</h2>
+  <p>
+    El plan gratis muestra un anuncio a pantalla completa después de algunas lecciones terminadas, y
+    puedes elegir ver un anuncio para seguir tocando cuando te quedas sin corazones. Pro no muestra
+    anuncios. Los anuncios vienen de Google AdMob.
+  </p>
+  <p>
+    Le pedimos a Google solo anuncios no personalizados: no se eligen según tu actividad en Riffu ni
+    en otras apps. Riffu nunca pide permiso para rastrearte en apps y sitios web de otras empresas,
+    así que en iPhone y iPad Google no recibe el identificador de publicidad de tu dispositivo.
+    También pedimos anuncios aptos para todo público.
+  </p>
+  <p>
+    Para entregar y contar un anuncio, el software de Google en la app recibe tu dirección IP (de la
+    que deduce tu ubicación aproximada), identificadores de tu dispositivo, cómo usas la app y sus
+    anuncios (por ejemplo cuándo se abre la app, y qué anuncios viste y tocaste), y datos de fallos
+    y rendimiento. No recibe tu dirección de email, tu nombre, tu progreso ni ningún sonido. Google
+    usa estos datos según su propia{' '}
+    <a href="https://policies.google.com/privacy?hl=es">política de privacidad</a>.
+  </p>
+  <p>
+    Si estás en el Espacio Económico Europeo, el Reino Unido o Suiza, Riffu te pide tu elección
+    sobre esto antes de solicitar ningún anuncio. Si no das tu consentimiento, los anuncios que ves
+    usan menos datos o no se muestra ninguno.
+  </p>
+
   <h2>Quién procesa tus datos</h2>
   <ul>
     <li>
@@ -187,7 +217,8 @@ import Legal from '../../layouts/Legal.astro';
       <strong>Apple</strong>, para Iniciar sesión con Apple y las compras en el App Store.
     </li>
     <li>
-      <strong>Google</strong>, para Iniciar sesión con Google.
+      <strong>Google</strong>, para Iniciar sesión con Google y, en el plan gratis, para los
+      anuncios (Google AdMob; mira Anuncios).
     </li>
     <li>
       <strong>RevenueCat</strong>, para las suscripciones.
@@ -199,14 +230,17 @@ import Legal from '../../layouts/Legal.astro';
     </li>
   </ul>
   <p>
-    Cada uno procesa datos solo para darnos su servicio. Si vives fuera de Estados Unidos, tus datos
-    se transfieren y se procesan en Estados Unidos.
+    Cada uno procesa datos solo para darnos su servicio, salvo Google en los anuncios, que además
+    usa lo que recibe según su propia política de privacidad (mira Anuncios). Si vives fuera de
+    Estados Unidos, tus datos se transfieren y se procesan en Estados Unidos.
   </p>
 
   <h2>Este sitio web</h2>
   <p>
-    Este sitio no usa cookies ni ejecuta publicidad o rastreo. Cuenta sus visitas con Vercel Web
-    Analytics, que registra, por cada página vista, la página, el sitio que enlazó a ella, la
+    Este sitio no usa cookies ni ejecuta publicidad o rastreo. El archivo{' '}
+    <a href="/app-ads.txt">app-ads.txt</a> solo les indica a los compradores de anuncios que Google
+    está autorizado a vender los anuncios que se muestran en la app. Cuenta sus visitas con Vercel
+    Web Analytics, que registra, por cada página vista, la página, el sitio que enlazó a ella, la
     ubicación aproximada (país y ciudad), y el navegador, el sistema operativo y el tipo de
     dispositivo. Estas cifras se usan solo en conjunto, para saber cuántas personas visitan el sitio
     y qué páginas leen. Las visitas se distinguen con un código anónimo de corta duración que Vercel
