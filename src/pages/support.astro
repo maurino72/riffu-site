@@ -1,5 +1,5 @@
 ---
-import { SUPPORT_EMAIL } from '../config';
+import { PRO_ON_SALE, SUPPORT_EMAIL } from '../config';
 import Legal from '../layouts/Legal.astro';
 ---
 
@@ -29,18 +29,22 @@ import Legal from '../layouts/Legal.astro';
     The sound is only analysed on your phone; it is never recorded or sent anywhere.
   </p>
 
-  <h3>I bought Pro but do not see it</h3>
-  <p>
-    Pro is linked to your Riffu account. First sign in to the same Riffu account you bought it with.
-    Then, on the Pro screen, tap <strong>Restore</strong>, with the App Store signed in to the Apple
-    ID you paid with.
-  </p>
+  {PRO_ON_SALE && (
+    <Fragment>
+      <h3>I bought Pro but do not see it</h3>
+      <p>
+        Pro is linked to your Riffu account. First sign in to the same Riffu account you bought it
+        with. Then, on the Pro screen, tap <strong>Restore</strong>, with the App Store signed in to
+        the Apple ID you paid with.
+      </p>
 
-  <h3>How do I cancel Pro?</h3>
-  <p>
-    Open your iPhone's Settings, tap your name, then <strong>Subscriptions</strong>. Deleting the
-    app or your account does not cancel it. Refunds are handled by Apple.
-  </p>
+      <h3>How do I cancel Pro?</h3>
+      <p>
+        Open your iPhone's Settings, tap your name, then <strong>Subscriptions</strong>. Deleting
+        the app or your account does not cancel it. Refunds are handled by Apple.
+      </p>
+    </Fragment>
+  )}
 
   <h3>How do I delete my account?</h3>
   <p>
