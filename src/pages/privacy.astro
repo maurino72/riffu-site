@@ -1,5 +1,5 @@
 ---
-import { COMPANY, SUPPORT_EMAIL } from '../config';
+import { COMPANY, PRO_ON_SALE, SUPPORT_EMAIL } from '../config';
 import Legal from '../layouts/Legal.astro';
 
 // Every claim here was checked against the app repository's GitHub `main` on 2026-11-27, plus the friends pull request (riffu#156).
@@ -22,9 +22,10 @@ import Legal from '../layouts/Legal.astro';
   <h2>The short version</h2>
   <ul>
     <li>
-      You can use Riffu without an account. Your progress then stays on your phone; the only things
-      that leave it are an anonymous check for Pro purchases (see Purchases) and, in the free plan,
-      what Google needs to show ads (see Ads).
+      You can use Riffu without an account. Your progress then stays on your phone;{' '}
+      {PRO_ON_SALE
+        ? `the only things that leave it are an anonymous check for Pro purchases (see Purchases) and, in the free plan, what Google needs to show ads (see Ads).`
+        : `the only thing that leaves it is what Google needs to show ads (see Ads).`}
     </li>
     <li>
       The microphone is used only to find the pitch of the notes you play, on your phone or, with
@@ -32,10 +33,12 @@ import Legal from '../layouts/Legal.astro';
       anywhere.
     </li>
     <li>
-      The free plan shows ads from Google AdMob after some lessons; Pro has none. The ads are not
-      personalised, and Riffu never asks to track you across other companies' apps (see Ads). The
-      app has no analytics; this website counts visits with Vercel Web Analytics, which sets no
-      cookies and does not identify you.
+      {PRO_ON_SALE
+        ? `The free plan shows ads from Google AdMob after some lessons; Pro has none.`
+        : `Riffu shows ads from Google AdMob after some lessons.`}{' '}
+      The ads are not personalised, and Riffu never asks to track you across other companies' apps
+      (see Ads). The app has no analytics; this website counts visits with Vercel Web Analytics,
+      which sets no cookies and does not identify you.
     </li>
     <li>
       If you create an account, you can delete it and all of its data from the app at any time.
@@ -54,8 +57,11 @@ import Legal from '../layouts/Legal.astro';
 
   <h2>With an account</h2>
   <p>
-    An account lets you keep your progress and Pro when you change phones. You sign in with a
-    one-time code sent to your email, or with Sign in with Apple. With an account, we store:
+    {PRO_ON_SALE
+      ? `An account lets you keep your progress and Pro when you change phones.`
+      : `An account lets you keep your progress when you change phones.`}{' '}
+    You sign in with a one-time code sent to your email, or with Sign in with Apple. With an
+    account, we store:
   </p>
   <ul>
     <li>
@@ -95,9 +101,15 @@ import Legal from '../layouts/Legal.astro';
   </ul>
   <p>
     Sound, and the takes you record and listen back to, stay on your phone. We use the data above
-    only to run Riffu for you: to sign you in, keep your progress, and give you Pro. We do not sell
-    it, share it for advertising, or use it to build a profile of you. Google's ad software in the
-    free plan does not receive your email address, your name or your progress (see Ads).
+    only to run Riffu for you:{' '}
+    {PRO_ON_SALE
+      ? `to sign you in, keep your progress, and give you Pro.`
+      : `to sign you in and keep your progress.`}{' '}
+    We do not sell it, share it for advertising, or use it to build a profile of you.{' '}
+    {PRO_ON_SALE
+      ? `Google's ad software in the free plan does not receive`
+      : `Google's ad software does not receive`}{' '}
+    your email address, your name or your progress (see Ads).
   </p>
 
   <h2>The microphone</h2>
@@ -148,8 +160,10 @@ import Legal from '../layouts/Legal.astro';
       the generated name, the instrument and the percent of notes right.
     </li>
     <li>
-      Nobody else ever sees your email address, your account name, your practice minutes, your Pro
-      status or anything else in your account.
+      Nobody else ever sees your email address, your account name,{' '}
+      {PRO_ON_SALE
+        ? `your practice minutes, your Pro status or anything else in your account.`
+        : `your practice minutes or anything else in your account.`}
     </li>
   </ul>
   <p>
@@ -166,20 +180,29 @@ import Legal from '../layouts/Legal.astro';
     sent to us.
   </p>
 
-  <h2>Purchases</h2>
-  <p>
-    Pro is sold through the App Store and needs a Riffu account. Apple handles the payment; we never
-    see your card details. We use RevenueCat to manage subscriptions. When Riffu opens, it asks
-    RevenueCat whether you have Pro: without an account it uses an anonymous identifier created on
-    your phone, and with an account it uses your Riffu account identifier. RevenueCat receives that
-    identifier, your purchase history, basic information about your device and app version, and your
-    IP address.
-  </p>
+  {PRO_ON_SALE && (
+    <Fragment>
+      <h2>Purchases</h2>
+      <p>
+        Pro is sold through the App Store and needs a Riffu account. Apple handles the payment; we
+        never see your card details. We use RevenueCat to manage subscriptions. When Riffu opens, it
+        asks RevenueCat whether you have Pro: without an account it uses an anonymous identifier
+        created on your phone, and with an account it uses your Riffu account identifier. RevenueCat
+        receives that identifier, your purchase history, basic information about your device and app
+        version, and your IP address.
+      </p>
+    </Fragment>
+  )}
 
   <h2 id="ads">Ads</h2>
   <p>
-    The free plan shows a full-screen ad after some finished lessons, and you can choose to watch an
-    ad to keep playing when you run out of hearts. Pro shows no ads. The ads come from Google AdMob.
+    {PRO_ON_SALE
+      ? `The free plan shows a full-screen ad after some finished lessons,`
+      : `Riffu shows a full-screen ad after some finished lessons,`}{' '}
+    and you can choose to watch an ad to keep playing when you run out of hearts.{' '}
+    {PRO_ON_SALE
+      ? `Pro shows no ads. The ads come from Google AdMob.`
+      : `The ads come from Google AdMob.`}
   </p>
   <p>
     We ask Google for non-personalised ads only: they are not chosen from your activity in Riffu or
@@ -210,15 +233,20 @@ import Legal from '../layouts/Legal.astro';
       <strong>Resend</strong> sends the one-time sign-in codes, so it receives your email address.
     </li>
     <li>
-      <strong>Apple</strong>, for Sign in with Apple and App Store purchases.
+      <strong>Apple</strong>,{' '}
+      {PRO_ON_SALE ? `for Sign in with Apple and App Store purchases.` : `for Sign in with Apple.`}
     </li>
     <li>
-      <strong>Google</strong>, for Sign in with Google and, in the free plan, for ads (Google AdMob;
-      see Ads).
+      <strong>Google</strong>,{' '}
+      {PRO_ON_SALE
+        ? `for Sign in with Google and, in the free plan, for ads (Google AdMob; see Ads).`
+        : `for Sign in with Google and for ads (Google AdMob; see Ads).`}
     </li>
-    <li>
-      <strong>RevenueCat</strong>, for subscriptions.
-    </li>
+    {PRO_ON_SALE && (
+      <li>
+        <strong>RevenueCat</strong>, for subscriptions.
+      </li>
+    )}
     <li>
       <strong>Vercel</strong> hosts this website. To deliver its pages, it processes your IP address
       and may keep it in short-lived server logs. It also counts visits to this website (see This
@@ -248,8 +276,10 @@ import Legal from '../layouts/Legal.astro';
   <p>
     We keep your account data until you delete your account. When you delete it, we delete your
     account and every row of its data straight away. Copies may remain in our providers' backups for
-    a limited time until they are overwritten. Apple and RevenueCat keep their own records of
-    purchases, under their own policies.
+    a limited time until they are overwritten.{' '}
+    {PRO_ON_SALE
+      ? `Apple and RevenueCat keep their own records of purchases, under their own policies.`
+      : ``}
   </p>
 
   <h2>Your choices and rights</h2>
