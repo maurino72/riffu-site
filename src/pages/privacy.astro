@@ -3,6 +3,7 @@ import { COMPANY, SUPPORT_EMAIL } from '../config';
 import Legal from '../layouts/Legal.astro';
 
 // Every claim here was checked against the app repository's GitHub `main` on 2026-11-27, plus the friends pull request (riffu#156).
+// The Ads section was checked on 2026-12-22 against `main` e038401 (`src/ads/`, `app.config.js`) and Google's iOS data disclosure.
 // Sources are listed in the phase 3 pull request. Re-check them before changing this page.
 ---
 
@@ -30,9 +31,10 @@ import Legal from '../layouts/Legal.astro';
       anywhere.
     </li>
     <li>
-      Riffu has no ad network and no tracking. The app has no analytics; this website counts visits
-      with Vercel Web Analytics, which sets no cookies and does not identify you. The free plan
-      shows a short break after lessons that offers Pro; it shares nothing with anyone.
+      The free plan shows ads from Google AdMob after some lessons; Pro has none. The ads are not
+      personalised, and Riffu never asks to track you across other companies' apps (see Ads). The
+      app has no analytics; this website counts visits with Vercel Web Analytics, which sets no
+      cookies and does not identify you.
     </li>
     <li>
       If you create an account, you can delete it and all of its data from the app at any time.
@@ -93,7 +95,8 @@ import Legal from '../layouts/Legal.astro';
   <p>
     Sound, and the takes you record and listen back to, stay on your phone. We use the data above
     only to run Riffu for you: to sign you in, keep your progress, and give you Pro. We do not sell
-    it, share it for advertising, or use it to build a profile of you.
+    it, share it for advertising, or use it to build a profile of you. The ads in the free plan do
+    not receive any of it (see Ads).
   </p>
 
   <h2>The microphone</h2>
@@ -172,6 +175,30 @@ import Legal from '../layouts/Legal.astro';
     IP address.
   </p>
 
+  <h2 id="ads">Ads</h2>
+  <p>
+    The free plan shows a full-screen ad after some finished lessons, and you can choose to watch an
+    ad to keep playing when you run out of hearts. Pro shows no ads. The ads come from Google AdMob.
+  </p>
+  <p>
+    We ask Google for non-personalised ads only: they are not chosen from your activity in Riffu or
+    in other apps. Riffu never asks for permission to track you across other companies' apps and
+    websites, so Google does not receive your phone's advertising identifier. We also ask for ads
+    rated for a general audience.
+  </p>
+  <p>
+    To deliver and count an ad, Google's software in the app receives your IP address (from which it
+    works out your approximate location), identifiers of your device, which ads you were shown and
+    whether you tapped them, and crash and performance data about itself. It does not receive your
+    email address, your name, your progress or any sound. Google uses this data under its own
+    <a href="https://policies.google.com/privacy">privacy policy</a>.
+  </p>
+  <p>
+    If you are in the European Economic Area, the United Kingdom or Switzerland, Riffu asks for your
+    choice about this before it requests any ad. If you do not consent, the ads you see use less
+    data or no ad is shown.
+  </p>
+
   <h2>Who processes your data</h2>
   <ul>
     <li>
@@ -184,7 +211,8 @@ import Legal from '../layouts/Legal.astro';
       <strong>Apple</strong>, for Sign in with Apple and App Store purchases.
     </li>
     <li>
-      <strong>Google</strong>, for Sign in with Google.
+      <strong>Google</strong>, for Sign in with Google and, in the free plan, for ads (Google AdMob;
+      see Ads).
     </li>
     <li>
       <strong>RevenueCat</strong>, for subscriptions.
@@ -202,13 +230,15 @@ import Legal from '../layouts/Legal.astro';
 
   <h2>This website</h2>
   <p>
-    This website sets no cookies and runs no advertising or tracking. It counts visits with Vercel
-    Web Analytics, which records, for each page view, the page, the site that linked to it, the
-    approximate location (country and city), and the browser, operating system and type of device.
-    These figures are used only in aggregate, to see how many people visit and which pages they
-    read. Visits are told apart by a short-lived anonymous code that Vercel discards after 24 hours,
-    so you are not followed from one day to the next or across other sites. Its fonts and images,
-    and the analytics script, are served from this site, not from third parties.
+    This website sets no cookies and runs no advertising or tracking. The file{' '}
+    <a href="/app-ads.txt">app-ads.txt</a> only tells ad buyers that Google is allowed to sell the
+    ads shown in the app. It counts visits with Vercel Web Analytics, which records, for each page
+    view, the page, the site that linked to it, the approximate location (country and city), and the
+    browser, operating system and type of device. These figures are used only in aggregate, to see
+    how many people visit and which pages they read. Visits are told apart by a short-lived
+    anonymous code that Vercel discards after 24 hours, so you are not followed from one day to the
+    next or across other sites. Its fonts and images, and the analytics script, are served from this
+    site, not from third parties.
   </p>
 
   <h2>How long we keep data</h2>
