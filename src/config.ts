@@ -9,6 +9,13 @@ export const APP_STORE_ID = '6838997064';
 /** Every download button, badge and QR code points here. It resolves once the app is public. */
 export const APP_STORE_URL = `https://apps.apple.com/app/id${APP_STORE_ID}`;
 
+/**
+ * Is Pro on sale in the app that is in the store? While it is not (the free launch: the app
+ * repository's `docs/FREE-PRO.md`, part 6), the landing and the support page say nothing about
+ * Pro, a subscription or a price. Set it to true with the app version that sells Pro.
+ */
+export const PRO_ON_SALE: boolean = false;
+
 /** The primary domain. `getriffu.app` redirects to it (set in Vercel, not here). */
 export const SITE_URL = 'https://getriffu.com';
 

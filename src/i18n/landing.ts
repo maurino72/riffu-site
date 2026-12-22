@@ -3,7 +3,13 @@
  * store captions, "pulsos", "racha", "Calentamiento", "Insignias") are copied from the app's
  * `src/i18n.ts` and `brand/tools/compose.mjs` on GitHub `main`, not translated afresh.
  */
+import { PRO_ON_SALE } from '../config';
 import type { Locale } from './ui';
+
+/** Copy that differs while Pro is not on sale (`PRO_ON_SALE` in `src/config.ts`). */
+const sold = <T>(withPro: T, free: T): T => (PRO_ON_SALE ? withPro : free);
+/** A question that only makes sense where Pro is sold. */
+const ifSold = <T>(item: T): T[] => (PRO_ON_SALE ? [item] : []);
 
 export type ScreenId = '02-take' | '03-home' | '05-practice' | '06-profile';
 
@@ -28,8 +34,10 @@ interface LandingCopy {
 
 const en: LandingCopy = {
   title: 'Riffu: learn sax or clarinet with an app that listens',
-  description:
+  description: sold(
     'Lessons of a few minutes, notes on the staff and feedback on every note you play. Free on the App Store, with optional Pro.',
+    'Lessons of a few minutes, notes on the staff and feedback on every note you play. Free on the App Store.',
+  ),
   hero: {
     heading: 'Learn sax or clarinet with an app that listens.',
     sub: 'Lessons of a few minutes, the notes on the staff, and feedback on every note you play.',
@@ -141,20 +149,26 @@ const en: LandingCopy = {
       },
       {
         q: 'Does it work offline?',
-        a: 'Yes. Lessons, the tuner and the practice tools work without a connection. You need one to sign in, back up your progress and buy Pro.',
+        a: sold(
+          'Yes. Lessons, the tuner and the practice tools work without a connection. You need one to sign in, back up your progress and buy Pro.',
+          'Yes. Lessons, the tuner and the practice tools work without a connection. You need one to sign in and back up your progress.',
+        ),
       },
       {
         q: 'How much does it cost?',
-        a: 'Riffu is free. Pro is an optional subscription, with a 7-day free trial on the yearly plan. The App Store shows the price for your country.',
+        a: sold(
+          'Riffu is free. Pro is an optional subscription, with a 7-day free trial on the yearly plan. The App Store shows the price for your country.',
+          'Riffu is free, with ads between some lessons.',
+        ),
       },
       {
         q: 'Is there an Android version?',
         a: 'Not yet. Riffu runs on iPhone and iPad.',
       },
-      {
+      ...ifSold({
         q: 'How do I cancel Pro?',
         a: 'On your iPhone, open Settings, tap your name, then Subscriptions. Deleting your Riffu account does not cancel Pro.',
-      },
+      }),
     ],
   },
   closing: {
@@ -165,8 +179,10 @@ const en: LandingCopy = {
 
 const es: LandingCopy = {
   title: 'Riffu: aprende saxo o clarinete con una app que te escucha',
-  description:
+  description: sold(
     'Lecciones de pocos minutos, las notas en el pentagrama y una corrección para cada nota que tocas. Gratis en el App Store, con Pro opcional.',
+    'Lecciones de pocos minutos, las notas en el pentagrama y una corrección para cada nota que tocas. Gratis en el App Store.',
+  ),
   hero: {
     heading: 'Aprende saxo o clarinete con una app que te escucha.',
     sub: 'Lecciones de pocos minutos, las notas en el pentagrama y una corrección para cada nota que tocas.',
@@ -283,20 +299,26 @@ const es: LandingCopy = {
       },
       {
         q: '¿Funciona sin conexión?',
-        a: 'Sí. Las lecciones, el afinador y las herramientas de práctica funcionan sin conexión. La necesitas para iniciar sesión, guardar tu progreso en la nube y comprar Pro.',
+        a: sold(
+          'Sí. Las lecciones, el afinador y las herramientas de práctica funcionan sin conexión. La necesitas para iniciar sesión, guardar tu progreso en la nube y comprar Pro.',
+          'Sí. Las lecciones, el afinador y las herramientas de práctica funcionan sin conexión. La necesitas para iniciar sesión y guardar tu progreso en la nube.',
+        ),
       },
       {
         q: '¿Cuánto cuesta?',
-        a: 'Riffu es gratis. Pro es una suscripción opcional, con 7 días de prueba gratis en el plan anual. El App Store te muestra el precio de tu país.',
+        a: sold(
+          'Riffu es gratis. Pro es una suscripción opcional, con 7 días de prueba gratis en el plan anual. El App Store te muestra el precio de tu país.',
+          'Riffu es gratis, con anuncios entre algunas lecciones.',
+        ),
       },
       {
         q: '¿Hay versión para Android?',
         a: 'Todavía no. Riffu funciona en iPhone y iPad.',
       },
-      {
+      ...ifSold({
         q: '¿Cómo cancelo Pro?',
         a: 'En tu iPhone, abre Ajustes, toca tu nombre y luego Suscripciones. Borrar tu cuenta de Riffu no cancela Pro.',
-      },
+      }),
     ],
   },
   closing: {
