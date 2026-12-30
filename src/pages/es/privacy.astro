@@ -22,8 +22,8 @@ import Legal from '../../layouts/Legal.astro';
     <li>
       Puedes usar Riffu sin cuenta. Tu progreso queda entonces en tu teléfono;{' '}
       {PRO_ON_SALE
-        ? `lo único que sale de él es una consulta anónima sobre compras de Pro (mira Compras) y, en el plan gratis, lo que Google necesita para mostrar anuncios (mira Anuncios).`
-        : `lo único que sale de él es lo que Google necesita para mostrar anuncios (mira Anuncios).`}
+        ? `lo único que sale de él son tus respuestas a las preguntas del principio, sin nada que diga que son tuyas (mira Tus primeras respuestas), una consulta anónima sobre compras de Pro (mira Compras) y, en el plan gratis, lo que Google necesita para mostrar anuncios (mira Anuncios).`
+        : `lo único que sale de él son tus respuestas a las preguntas del principio, sin nada que diga que son tuyas (mira Tus primeras respuestas), y lo que Google necesita para mostrar anuncios (mira Anuncios).`}
     </li>
     <li>
       El micrófono se usa solo para encontrar la afinación de las notas que tocas, en tu teléfono o,
@@ -35,8 +35,8 @@ import Legal from '../../layouts/Legal.astro';
         ? `El plan gratis muestra anuncios de Google AdMob después de algunas lecciones; Pro no tiene ninguno.`
         : `Riffu muestra anuncios de Google AdMob después de algunas lecciones.`}{' '}
       Los anuncios no son personalizados, y Riffu nunca pide rastrearte en apps de otras empresas
-      (mira Anuncios). La app no tiene analítica; este sitio web cuenta sus visitas con Vercel Web
-      Analytics, que no usa cookies ni te identifica.
+      (mira Anuncios). Fuera de esas primeras respuestas, la app no tiene analítica; este sitio web
+      cuenta sus visitas con Vercel Web Analytics, que no usa cookies ni te identifica.
     </li>
     <li>Si creas una cuenta, puedes borrarla con todos sus datos desde la app cuando quieras.</li>
     <li>
@@ -49,7 +49,23 @@ import Legal from '../../layouts/Legal.astro';
   <h2>Sin cuenta</h2>
   <p>
     Tu progreso, tus ajustes y tu historial de práctica se guardan solo en tu teléfono. No los
-    recibimos. Si borras la app, se borran.
+    recibimos, salvo tus primeras respuestas (abajo). Si borras la app, se borran.
+  </p>
+
+  <h2>Tus primeras respuestas</h2>
+  <p>
+    Cuando empiezas, Riffu te hace algunas preguntas. Con o sin cuenta, nos llegan las respuestas
+    que das la primera vez: el instrumento que elegiste, cómo conociste Riffu, cuánto sabes tocar,
+    si tienes un instrumento, por qué quieres aprender, tu meta diaria, por dónde quieres empezar y,
+    si la app lo pregunta, si prefieres Gratis o Pro. Junto con ellas van el idioma y la versión de
+    la app y el tipo de dispositivo (Apple o Android).
+  </p>
+  <p>
+    Las usamos solo en conjunto, para saber quiénes aprenden con Riffu y qué mejorar. Se guardan con
+    el día en que llegaron y un número al azar, y sin nada que te identifique: ni nombre, ni email,
+    ni cuenta, ni identificador del teléfono. No se unen a tu cuenta, aunque tengas una. Como en
+    cualquier conexión, nuestro proveedor de base de datos puede registrar la dirección IP por un
+    tiempo corto, por seguridad; no la guardamos con las respuestas.
   </p>
 
   <h2>Con cuenta</h2>
@@ -226,7 +242,8 @@ import Legal from '../../layouts/Legal.astro';
   <h2>Quién procesa tus datos</h2>
   <ul>
     <li>
-      <strong>Supabase</strong> guarda tu cuenta y sus datos, en servidores de Estados Unidos.
+      <strong>Supabase</strong> guarda tu cuenta y sus datos, y las primeras respuestas de todos, en
+      servidores de Estados Unidos.
     </li>
     <li>
       <strong>Resend</strong> envía los códigos de inicio de sesión, así que recibe tu dirección de
@@ -282,6 +299,10 @@ import Legal from '../../layouts/Legal.astro';
     {PRO_ON_SALE
       ? `Apple y RevenueCat conservan sus propios registros de compras, según sus propias políticas.`
       : ``}
+  </p>
+  <p>
+    Tus primeras respuestas quedan aunque borres tu cuenta o la app: nada en ellas dice cuáles son
+    las tuyas, y no intentamos averiguarlo, así que no podemos borrarlas a pedido.
   </p>
 
   <h2>Tus opciones y derechos</h2>
