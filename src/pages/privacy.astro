@@ -24,8 +24,8 @@ import Legal from '../layouts/Legal.astro';
     <li>
       You can use Riffu without an account. Your progress then stays on your phone;{' '}
       {PRO_ON_SALE
-        ? `the only things that leave it are an anonymous check for Pro purchases (see Purchases) and, in the free plan, what Google needs to show ads (see Ads).`
-        : `the only thing that leaves it is what Google needs to show ads (see Ads).`}
+        ? `the only things that leave it are your answers to the questions at the start, with nothing that says they are yours (see Your first answers), an anonymous check for Pro purchases (see Purchases) and, in the free plan, what Google needs to show ads (see Ads).`
+        : `the only things that leave it are your answers to the questions at the start, with nothing that says they are yours (see Your first answers), and what Google needs to show ads (see Ads).`}
     </li>
     <li>
       The microphone is used only to find the pitch of the notes you play, on your phone or, with
@@ -37,8 +37,8 @@ import Legal from '../layouts/Legal.astro';
         ? `The free plan shows ads from Google AdMob after some lessons; Pro has none.`
         : `Riffu shows ads from Google AdMob after some lessons.`}{' '}
       The ads are not personalised, and Riffu never asks to track you across other companies' apps
-      (see Ads). The app has no analytics; this website counts visits with Vercel Web Analytics,
-      which sets no cookies and does not identify you.
+      (see Ads). Apart from those first answers, the app has no analytics; this website counts
+      visits with Vercel Web Analytics, which sets no cookies and does not identify you.
     </li>
     <li>
       If you create an account, you can delete it and all of its data from the app at any time.
@@ -52,7 +52,23 @@ import Legal from '../layouts/Legal.astro';
   <h2>Without an account</h2>
   <p>
     Your progress, settings and practice history are stored only on your phone. We do not receive
-    them. Deleting the app deletes them.
+    them, except for your first answers (below). Deleting the app deletes them.
+  </p>
+
+  <h2>Your first answers</h2>
+  <p>
+    When you start, Riffu asks a few questions. With or without an account, the answers you give the
+    first time are sent to us: the instrument you chose, how you heard about Riffu, how much you can
+    play, whether you have an instrument, why you want to learn, your daily goal, where you want to
+    start and, if the app asks, whether you prefer Free or Pro. The app's language and version and
+    the kind of device (Apple or Android) go with them.
+  </p>
+  <p>
+    We use them only in aggregate, to see who learns with Riffu and what to improve. They are kept
+    with the day they arrived and a random number, and with nothing that identifies you: no name, no
+    email, no account and no phone identifier. They are not joined to your account, even if you have
+    one. As with any request, our database provider can log the IP address for a short time, for
+    security; we do not keep it with the answers.
   </p>
 
   <h2>With an account</h2>
@@ -227,7 +243,8 @@ import Legal from '../layouts/Legal.astro';
   <h2>Who processes your data</h2>
   <ul>
     <li>
-      <strong>Supabase</strong> stores your account and its data, on servers in the United States.
+      <strong>Supabase</strong> stores your account and its data, and everyone's first answers, on
+      servers in the United States.
     </li>
     <li>
       <strong>Resend</strong> sends the one-time sign-in codes, so it receives your email address.
@@ -280,6 +297,10 @@ import Legal from '../layouts/Legal.astro';
     {PRO_ON_SALE
       ? `Apple and RevenueCat keep their own records of purchases, under their own policies.`
       : ``}
+  </p>
+  <p>
+    Your first answers stay after you delete your account or the app: nothing in them says which
+    ones are yours, and we do not try to find out, so we cannot delete them on request.
   </p>
 
   <h2>Your choices and rights</h2>
